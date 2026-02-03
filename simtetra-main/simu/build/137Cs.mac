@@ -1,9 +1,8 @@
-/run/numberOfThreads 10
 /run/initialize
 
 /gun/particle gamma
 /gun/energy 662 keV
-/gun/position 0 0 0 cm
-
+/gun/position 0 0 -5 cm
+/gun/direction 0 0 1
 
 /run/beamOn 100000000

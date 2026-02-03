@@ -1,54 +1,73 @@
 #pragma once
+
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
-// Needed for using G4ThreeVector in method signatures
 #include "G4ThreeVector.hh"
-
-class G4Event;
+#include "G4SystemOfUnits.hh"
+#include <CLHEP/Units/SystemOfUnits.h>
+#include "G4GenericMessenger.hh"
 class G4ParticleGun;
-class G4GenericMessenger;
+class G4Event;
 
-class MyPrimaryGenerator : public G4VUserPrimaryGeneratorAction {
+class PrimaryGeneratorAction final : public G4VUserPrimaryGeneratorAction {
 public:
-    MyPrimaryGenerator();
-    ~MyPrimaryGenerator() override;
+  PrimaryGeneratorAction();
+  ~PrimaryGeneratorAction() override;
 
-    void GeneratePrimaries(G4Event* evt) override;
-
-    // ---------- UI setters (/src/...) ----------
-    void SetMode(const G4String& m);            // "mono" | "auto" | "fixed"
-    void SetFixedMultiplicity(G4int m) { fFixedMult = (m < 1 ? 1 : m); }
-    void SetEqualEnergy(G4bool b)       { fEqualEnergy     = b; }
-    void SetUserEnergy(G4double E)      { fUserEnergy_MeV  = E; }        // MeV
-    void SetBudget(G4double b)          { fBudget_MeV      = (b > 0 ? b : 30.0); } // MeV
-    void SetEnforceBudgetAuto(G4bool b) { fEnforceBudgetAuto = b; }
-
-    // réglages multiplicité (gaussienne)
-    void SetNuMean(G4double m)  { fNuMean  = (m > 0 ? m : 1.0); }
-    void SetNuSigma(G4double s) { fNuSigma = (s > 0 ? s : 0.5); }
+  void GeneratePrimaries(G4Event* event) override;
 
 private:
-    // gun
-    G4ParticleGun*      fParticleGun   = nullptr;
-    G4GenericMessenger* fMessenger     = nullptr;
+  // --- Sampling helpers
+  G4int    SampleNu() const;                       // multiplicité ν (gaussienne tronquée)
+  G4double SampleTKE_given_nu(G4int nu) const;      // corrélation TKE(ν)
+  G4double ComputeEStar(G4double TKE) const;        // E* = E0 - TKE
+  G4double LevelDensityT(G4double EStar) const;     // T = sqrt(E*/a)
+  G4double SampleMaxwellEvapEnergy(G4double T, G4double Emax) const;
 
-    // Modes
-    enum class Mode { kAuto, kMono, kFixed };
-    Mode      fMode = Mode::kAuto;
+  G4ThreeVector SampleDirectionIsotropic() const;
 
-    // Parameters
-    G4int     fFixedMult         = 1;      // used in fixed
-    G4bool    fEqualEnergy       = false;  // fixed: same E for all?
-    G4double  fUserEnergy_MeV    = 2.0;    // mono or fixed+equal
-    G4double  fBudget_MeV        = 30.0;   // auto: optional reject if sum>budget
-    G4bool    fEnforceBudgetAuto = false;
+  // Remember: "surfacique" -> pick one:
+  enum class SurfaceType { DiskXY, Sphere };
 
-    // gaussienne pour multiplicité en mode auto
-    G4double  fNuMean  = 3.76;   // moyenne Cf-252
-    G4double  fNuSigma = 1.2;    // écart-type (ajuste si tu veux)
+  G4ThreeVector SamplePositionOnSurface() const;
+  G4ThreeVector SampleOnDiskXY(G4double radius) const;
+  G4ThreeVector SampleOnSphereSurface(G4double radius) const;
 
-    // helpers
-    G4double       SampleWattMeV();
-    G4double SampleWattMeV_Truncated(G4double Emax);
-    static G4ThreeVector SampleIsotropicDir();
+private:
+  G4ParticleGun* fGun{nullptr};
+
+  // --- Source surface at world center
+  SurfaceType fSurfaceType{SurfaceType::DiskXY};
+
+  // Disk in XY plane at z=0 (typical for a Cf deposit on a backing)
+  G4double fDiskRadius{12.5 * CLHEP::mm};
+
+  // Sphere surface radius (if you need it)
+  G4double fSphereRadius{2.0 * CLHEP::mm};
+
+  // --- Cf-252(sf) prompt neutrons: starter parameters (tune later)
+  G4double fNuBar{3.76};
+  G4double fNuSigma{1.26};
+  G4int    fNuMin{0};
+  G4int    fNuMax{12};
+
+  G4double fTKEBar{184.0 * CLHEP::MeV};
+  G4double fTKESigma{8.0 * CLHEP::MeV};
+  G4double fTKE_k{1.0 * CLHEP::MeV};  // anticorrélation modeste
+
+  G4double fE0{255.0 * CLHEP::MeV};   // E* = E0 - TKE
+
+  G4double fSnEff{6 * CLHEP::MeV};
+  G4double fEgammaEff{0.8 * CLHEP::MeV};
+
+  G4double fAlevel{30.0 / CLHEP::MeV}; // ~A/8 MeV^-1
+
+  G4double fEps{1e-6 * CLHEP::MeV};
+
+
+  // --- mode switch: custom neutrons vs RDM ion Cf-252 ---
+  G4bool fUseRDM{false};                 // false = ton générateur actuel
+  G4GenericMessenger* fMessenger{nullptr};
+  G4int fZ{98};                          // Cf
+  G4int fA{252};                         // 252
 };

@@ -16,9 +16,9 @@ void MyActionInitialization::BuildForMaster() const
 
 void MyActionInitialization::Build() const
 {
-	MyPrimaryGenerator *generator = new MyPrimaryGenerator();
-	SetUserAction(generator);
-    
+    // Use the new primary generator action implementation
+    SetUserAction(new PrimaryGeneratorAction());
+
     MyRunAction *runAction = new MyRunAction(fMacroName);
     SetUserAction(runAction);
     

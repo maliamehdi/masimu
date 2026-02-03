@@ -74,7 +74,7 @@ static std::vector<std::string> ReadFileList(const char* listfile) {
 void plotTetraCompact(const char* infile = "output_neutron_run01_smeared.root",
                       double tGate_ns = 150000.0,
                       double deadtime_ns = 480.0,
-                      double budgetMEV = 20.0)
+                      double budgetMEV = 100.0)
 {
   gStyle->SetOptStat(1110);
 

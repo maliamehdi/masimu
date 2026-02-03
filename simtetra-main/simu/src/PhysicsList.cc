@@ -20,7 +20,7 @@ MyPhysicsList::MyPhysicsList()
     RegisterPhysics(new G4EmStandardPhysics());
 
     //RegisterPhysics(new G4EmPenelopePhysics());
-    RegisterPhysics( new NeutronHPphysics("neutronHP"));
+    //RegisterPhysics( new NeutronHPphysics(""));
     
 }
 

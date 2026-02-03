@@ -1,0 +1,13 @@
+/run/numberOfThreads 6
+/run/initialize
+
+# Active le mode RDM
+
+/mygen/useRDM true
+/mygen/Z 98
+/mygen/A 252
+
+# Optionnel: si tu as RDM verbosity
+/process/had/rdm/verbose 1
+
+/run/beamOn 1000000
