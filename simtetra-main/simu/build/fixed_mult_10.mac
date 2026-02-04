@@ -2,7 +2,7 @@
 /run/initialize
 /src/mode fixed
 /src/mult 10
-/src/equal false
-/src/budgetMEV 16
+/src/equal true
+/src/budgetMEV 14
 /src/enforceBudgetAuto true
 /run/beamOn 10000000
