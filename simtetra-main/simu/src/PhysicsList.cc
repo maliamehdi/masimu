@@ -43,3 +43,9 @@ void MyPhysicsList::ConstructParticle()
     G4ShortLivedConstructor pShortLivedConstructor;
     pShortLivedConstructor.ConstructParticle(); 
 }
+void MyPhysicsList::SetCuts()
+{
+  SetDefaultCutValue(0.1*mm);
+  SetCutsWithDefault();
+  if (verboseLevel > 0) DumpCutValuesTable();
+}

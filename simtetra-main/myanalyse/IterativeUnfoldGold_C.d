@@ -1,8 +1,52 @@
 
 # DO NOT DELETE
 
-./IterativeUnfoldGold_C.so: /usr/include/root/TH1.h /usr/include/root/TH2.h
-./IterativeUnfoldGold_C.so: /usr/include/root/TGraph.h
-./IterativeUnfoldGold_C.so: /usr/include/root/TMath.h
-./IterativeUnfoldGold_C.so: /usr/include/root/RVersion.h /usr/include/root/ROOT/RConfig.hxx /usr/include/root/TClass.h /usr/include/root/TDictAttributeMap.h /usr/include/root/TInterpreter.h /usr/include/root/TROOT.h /usr/include/root/TBuffer.h /usr/include/root/TMemberInspector.h /usr/include/root/TError.h /usr/include/root/RtypesImp.h /usr/include/root/TIsAProxy.h /usr/include/root/TFileMergeInfo.h /usr/include/root/TCollectionProxyInfo.h /usr/bin/rootcling
-IterativeUnfoldGold_C__ROOTBUILDVERSION= 6.28/06
+IterativeUnfoldGold_C.so: /usr/local/include/root/TH1.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TAxis.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TNamed.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TObject.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/Rtypes.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/RtypesCore.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/ROOT/RConfig.hxx
+IterativeUnfoldGold_C.so: /usr/local/include/root/RVersion.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/ROOT/RVersion.hxx
+IterativeUnfoldGold_C.so: /usr/local/include/root/RConfigure.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/DllImport.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/strtok.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/strlcpy.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/snprintf.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TGenericClassInfo.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TSchemaHelper.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TIsAProxy.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TVirtualIsAProxy.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TStorage.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TVersionCheck.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/RVersion.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TString.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TMathBase.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/ROOT/TypeTraits.hxx
+IterativeUnfoldGold_C.so: /usr/local/include/root/TAttAxis.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayD.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArray.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TAttLine.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TAttFill.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TAttMarker.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayC.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayS.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayI.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayL64.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TArrayF.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/Foption.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/ROOT/EExecutionPolicy.hxx
+IterativeUnfoldGold_C.so: /usr/local/include/root/TVectorFfwd.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TVectorDfwd.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TFitResultPtr.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TH2D.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TH2.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TMatrixFBasefwd.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TMatrixDBasefwd.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TGraph.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TMath.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/TError.h
+IterativeUnfoldGold_C.so: /usr/local/include/root/RVersion.h /usr/local/include/root/ROOT/RConfig.hxx /usr/local/include/root/TClass.h /usr/local/include/root/TDictAttributeMap.h /usr/local/include/root/TInterpreter.h /usr/local/include/root/TROOT.h /usr/local/include/root/TBuffer.h /usr/local/include/root/TMemberInspector.h /usr/local/include/root/TError.h /usr/local/include/root/RtypesImp.h /usr/local/include/root/TIsAProxy.h /usr/local/include/root/TFileMergeInfo.h /usr/local/include/root/TCollectionProxyInfo.h /usr/local/bin/rootcling
+IterativeUnfoldGold_C__ROOTBUILDVERSION= 6.34.04

@@ -1,8 +1,53 @@
 
 # DO NOT DELETE
 
-./IterativeUnfoldBayes_C.so: /usr/include/root/TH1.h /usr/include/root/TH2.h
-./IterativeUnfoldBayes_C.so: /usr/include/root/TGraph.h
-./IterativeUnfoldBayes_C.so: /usr/include/root/TMath.h
-./IterativeUnfoldBayes_C.so: /usr/include/root/RVersion.h /usr/include/root/ROOT/RConfig.hxx /usr/include/root/TClass.h /usr/include/root/TDictAttributeMap.h /usr/include/root/TInterpreter.h /usr/include/root/TROOT.h /usr/include/root/TBuffer.h /usr/include/root/TMemberInspector.h /usr/include/root/TError.h /usr/include/root/RtypesImp.h /usr/include/root/TIsAProxy.h /usr/include/root/TFileMergeInfo.h /usr/include/root/TCollectionProxyInfo.h /usr/bin/rootcling
-IterativeUnfoldBayes_C__ROOTBUILDVERSION= 6.28/06
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TH1.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TAxis.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TNamed.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TObject.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/Rtypes.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/RtypesCore.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/ROOT/RConfig.hxx
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/RVersion.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/ROOT/RVersion.hxx
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/RConfigure.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/DllImport.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/strtok.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/strlcpy.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/snprintf.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TGenericClassInfo.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TSchemaHelper.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TIsAProxy.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TVirtualIsAProxy.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TStorage.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TVersionCheck.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/RVersion.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TString.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TMathBase.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/ROOT/TypeTraits.hxx
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TAttAxis.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayD.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArray.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TAttLine.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TAttFill.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TAttMarker.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayC.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayS.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayI.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayL64.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TArrayF.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/Foption.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/ROOT/EExecutionPolicy.hxx
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TVectorFfwd.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TVectorDfwd.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TFitResultPtr.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TH1D.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TH2D.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TH2.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TMatrixFBasefwd.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TMatrixDBasefwd.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TGraph.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TMath.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/TError.h
+./IterativeUnfoldBayes_C.so: /usr/local/include/root/RVersion.h /usr/local/include/root/ROOT/RConfig.hxx /usr/local/include/root/TClass.h /usr/local/include/root/TDictAttributeMap.h /usr/local/include/root/TInterpreter.h /usr/local/include/root/TROOT.h /usr/local/include/root/TBuffer.h /usr/local/include/root/TMemberInspector.h /usr/local/include/root/TError.h /usr/local/include/root/RtypesImp.h /usr/local/include/root/TIsAProxy.h /usr/local/include/root/TFileMergeInfo.h /usr/local/include/root/TCollectionProxyInfo.h /usr/local/bin/rootcling
+IterativeUnfoldBayes_C__ROOTBUILDVERSION= 6.34.04

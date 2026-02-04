@@ -10,6 +10,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <algorithm>
 
 // ------------------------------------------------------------
 // Helper: build per-bin uncertainty = sqrt(stat^2 + syst^2)
@@ -41,7 +42,7 @@ static TH1D* BuildUncertaintyFromCounts(const TH1* hCounts,
 // sigma_y^2 = (sigmaN/F)^2 + (N*sigmaF/F^2)^2
 // ------------------------------------------------------------
 static void NormalizePerFission(TH1D* h, TH1D* hSigma,
-                               double nfissions = 1.926593664e+09,
+                               double nfissions = 1.,//1.926593664e+09,
                                double sigmaFissions=0)
 {
   if (!h || !hSigma) return;
@@ -108,7 +109,7 @@ static void IntegralWithSigma(const TH1D* h, double& I, double& sigI,
 }
 
 // ------------------------------------------------------------
-// NEW: Integral of a density histogram (per MeV)
+// Integral of a density histogram (per MeV)
 // I = sum_i (dN/dE)_i * dE_i(MeV)
 // sigma^2 = sum_i (sigma_i * dE_i)^2
 // ------------------------------------------------------------
@@ -135,8 +136,7 @@ static void IntegralWithSigmaWidthMeV(const TH1D* h, double& I, double& sigI,
 }
 
 // ------------------------------------------------------------
-// Compute mean energy and its uncertainty with proper propagation
-// using per-bin errors on N_i (already /fission here).
+// Mean energy and uncertainty propagation
 // A = sum N_i E_i ; B = sum N_i ; Ebar = A/B
 // sigmaA^2 = sum (E_i^2 sigmaNi^2)
 // sigmaB^2 = sum (sigmaNi^2)
@@ -178,9 +178,7 @@ static void MeanEnergyWithSigma(const TH1D* h, double& Ebar_keV, double& sigEbar
 }
 
 // ------------------------------------------------------------
-// NEW: ratio bin-by-bin: hNum/hDen with safe handling for zero denom
-// Also returns mean ratio over [b1,b2] ignoring denom<=0 or num<0.
-// By default uses simple arithmetic mean over valid bins.
+// NEW: safe ratio bin-by-bin: hNum/hDen
 // ------------------------------------------------------------
 static TH1D* MakeSafeRatio(const TH1D* hNum, const TH1D* hDen,
                            const char* nameOut,
@@ -211,7 +209,6 @@ static TH1D* MakeSafeRatio(const TH1D* hNum, const TH1D* hDen,
       double r = num / den;
       hR->SetBinContent(i, r);
 
-      // mean only over requested physical range
       if (i >= b1 && i <= b2) {
         sum += r;
         nValid++;
@@ -228,21 +225,28 @@ static TH1D* MakeSafeRatio(const TH1D* hNum, const TH1D* hDen,
 // ============================================================
 // MAIN MACRO
 // ============================================================
-void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARIS235.root",
-                                      const char* histName="hUnfold_Direct",
-                                      const char* outFile = "new_PARIS235_Direct_SpectrumProperties.root",
-                                      const char* file2 = nullptr,
-                                      int   zeroBelowBin = 1,
-                                      double fracSystGamma = 0.025,
-                                      double nfissions = 1.926593664e9,
-                                      double fracSystFission = 0.019,
-                                      int bIntMin = 1,
-                                      int bIntMax = -1,
-                                      bool doPerMeV = true,
-                                      // ---- NEW (ratios) ----
-                                      const char* dataFileForRatios = "new_UnfoldCompare_PARIS235.root",
-                                      const char* hMeasUsedName = "hMeas_used",
-                                      const char* hRefoldName   = "hRefold_Direct")
+void AnalyzeUnfoldedSpectrumProperties(const char* file1="optionA_UnfoldCompare_PARIS305.root",
+                                       const char* histName="hUnfold_Bayes",
+                                       const char* outFile = "A_PARIS305_Direct_SpectrumProperties.root",
+                                       const char* file2 = nullptr,
+                                       int   zeroBelowBin = 1,
+                                       double fracSystGamma = 0.025,
+                                       double nfissions = 1, // already per fission in your case
+                                       double fracSystFission = 0.019,
+                                       int bIntMin = 1,
+                                       int bIntMax = -1,
+                                       bool doPerMeV = true,
+                                       // ---- NEW (ratios) ----
+                                       const char* dataFileForRatios = "optionA_UnfoldCompare_PARIS305.root",
+                                       const char* hMeasUsedName = "hMeas_full",
+                                       const char* hRefoldName   = "hRefold_Direct",
+                                       // ============================================================
+                                       // NEW (reversible): integrate only above an energy threshold
+                                       // If true, override bIntMin using FindBin(Emin_keV).
+                                       // Default = false => no behavior change.
+                                       // ============================================================
+                                       bool useEminCutForIntegral = true,
+                                       double Emin_keV = 100.0)
 {
   gStyle->SetOptStat(0);
 
@@ -325,6 +329,7 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
       }
     }
   }
+
   // ------------------- Canvases check -------------------
   TCanvas* c1 = new TCanvas("c1", "Initial spectrum 1", 700, 600);
   c1->SetLogy(false);
@@ -349,7 +354,7 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
   summed->Draw("HIST");
 
   // ------------------- Normalize per fission -------------------
-  double statF = TMath::Sqrt(nfissions);
+  double statF = TMath::Sqrt(std::max(0.0, nfissions));
   double systF = fracSystFission * nfissions;
   double sigF  = TMath::Sqrt(statF*statF + systF*systF);
 
@@ -359,14 +364,37 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
   TH1D* sigFinal = (TH1D*)sigCounts->Clone("uncertainty_final_spectrum_per_fission");
   sigFinal->SetDirectory(nullptr);
 
-  NormalizePerFission(final, sigFinal, nfissions*2, sigF);
+  NormalizePerFission(final, sigFinal, nfissions, sigF);
+
+  // ============================================================
+  // NEW (reversible): choose integration range
+  // Goal: integrate ONLY above Emin_keV (e.g. 100 keV)
+  // WITHOUT touching the spectrum itself.
+  // ============================================================
+  int bIntMin_used = bIntMin;
+  int bIntMax_used = bIntMax;
+
+  if (useEminCutForIntegral) {
+    // FindBin uses axis edges. We want to include the first bin whose range contains Emin.
+    bIntMin_used = std::max(1, final->GetXaxis()->FindBin(Emin_keV));
+    if (bIntMax_used < 0) bIntMax_used = final->GetNbinsX();
+
+    std::cout << "[INFO] Integral Emin cut active: Emin_keV=" << Emin_keV
+              << " -> bIntMin_used=" << bIntMin_used
+              << " (bin low edge=" << final->GetXaxis()->GetBinLowEdge(bIntMin_used)
+              << ", up edge=" << final->GetXaxis()->GetBinUpEdge(bIntMin_used) << ")"
+              << " ; bIntMax_used=" << bIntMax_used << "\n";
+  } else {
+    if (bIntMax_used < 0) bIntMax_used = final->GetNbinsX();
+    std::cout << "[INFO] Integral Emin cut disabled: using bins [" << bIntMin_used << "," << bIntMax_used << "]\n";
+  }
 
   // ------------------- Properties BEFORE /MeV (per-bin) -------------------
   double ng_bins=0, sigNg_bins=0;
-  IntegralWithSigma(final, ng_bins, sigNg_bins, bIntMin, bIntMax);
+  IntegralWithSigma(final, ng_bins, sigNg_bins, bIntMin_used, bIntMax_used);
 
   double Ebar=0, sigEbar=0;
-  MeanEnergyWithSigma(final, Ebar, sigEbar, bIntMin, bIntMax);
+  MeanEnergyWithSigma(final, Ebar, sigEbar, bIntMin_used, bIntMax_used);
 
   // ------------------- Convert to /MeV and compute integral AFTER /MeV -------------------
   double ng_fromDensity = ng_bins;
@@ -376,8 +404,7 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     NormalizePerMeV(final, sigFinal);
     final->GetYaxis()->SetTitle("#gamma / (fission.MeV)");
 
-    // This is the integral you want after /MeV
-    IntegralWithSigmaWidthMeV(final, ng_fromDensity, sigNg_fromDensity, bIntMin, bIntMax);
+    IntegralWithSigmaWidthMeV(final, ng_fromDensity, sigNg_fromDensity, bIntMin_used, bIntMax_used);
   } else {
     final->GetYaxis()->SetTitle("#gamma / fission");
   }
@@ -398,20 +425,22 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
   }
   std::cout << "Mean energy per gamma = " << Ebar << " +/- " << sigEbar << " keV\n";
   std::cout << "Total energy released = " << Etot_MeV << " +/- " << sigEtot_MeV << " MeV\n";
+  std::cout << "Integration bins used = [" << bIntMin_used << "," << bIntMax_used << "]\n";
+  if (useEminCutForIntegral) std::cout << "Emin_keV = " << Emin_keV << " (integral computed only above)\n";
   std::cout << "========================================\n";
 
   // ------------------- Plot final spectrum -------------------
   TCanvas* c4 = new TCanvas("c4", "Final spectrum", 700, 600);
   c4->SetLogy(true);
   final->Draw("PE1");
-    // ============================================================
-  // NEW: Plot ratios (Refold/Meas and Meas/Refold)
+
+  // ============================================================
+  // Plot ratios (Refold/Meas and Meas/Refold)
   // ============================================================
   TCanvas* cR1 = nullptr;
   TCanvas* cR2 = nullptr;
 
   if (hRatio_RefoldOverMeas && hRatio_MeasOverRefold) {
-    // 1) Refold / Meas
     cR1 = new TCanvas("cRatio_RefoldOverMeas", "Ratio: Refold / Meas (bin-by-bin)", 800, 600);
     cR1->SetGrid();
     hRatio_RefoldOverMeas->SetTitle("Bin-by-bin ratio;Energy bin;Refold / Meas");
@@ -431,7 +460,6 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     l1->SetLineStyle(2);
     l1->Draw("SAME");
 
-    // 2) Meas / Refold
     cR2 = new TCanvas("cRatio_MeasOverRefold", "Ratio: Meas / Refold (bin-by-bin)", 800, 600);
     cR2->SetGrid();
     hRatio_MeasOverRefold->SetTitle("Bin-by-bin ratio;Energy bin;Meas / Refold");
@@ -451,6 +479,7 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     l2->SetLineStyle(2);
     l2->Draw("SAME");
   }
+
   // ------------------- Save outputs -------------------
   TFile* fout = TFile::Open(outFile, "RECREATE");
   if (fout && !fout->IsZombie()) {
@@ -476,6 +505,12 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     TParameter<double> pEtot ("TotalEnergy_MeV",           Etot_MeV);
     TParameter<double> pSigEt("Sigma_TotalEnergy_MeV",     sigEtot_MeV);
 
+    // NEW: store the actual integration window used
+    TParameter<int>    pBmin ("IntegralBinMin_used", bIntMin_used);
+    TParameter<int>    pBmax ("IntegralBinMax_used", bIntMax_used);
+    TParameter<int>    pUseE ("UseEminCutForIntegral", (useEminCutForIntegral ? 1 : 0));
+    TParameter<double> pEmin ("Emin_keV_forIntegral", Emin_keV);
+
     pNgBins.Write();
     pSigNgBins.Write();
     pNgDens.Write();
@@ -484,7 +519,12 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     pSigE.Write();
     pEtot.Write();
     pSigEt.Write();
-        // --- NEW: write ratios + canvases (if available) ---
+    pBmin.Write();
+    pBmax.Write();
+    pUseE.Write();
+    pEmin.Write();
+
+    // ratios
     if (hMeasUsed) hMeasUsed->Write("hMeas_used_forRatio");
     if (hRefold)   hRefold->Write("hRefold_forRatio");
 
@@ -502,7 +542,7 @@ void AnalyzeUnfoldedSpectrumProperties(const char* file1="new_UnfoldCompare_PARI
     fout->Close();
     std::cout << "[INFO] Wrote outputs to: " << outFile << "\n";
   }
-  if (fRat) fRat->Close();
 
+  if (fRat) fRat->Close();
   f1->Close();
 }

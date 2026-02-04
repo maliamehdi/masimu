@@ -33,13 +33,13 @@
 #include <string>
 #include <cmath>
 
-void CompareUnfoldWithReference(const char* unfoldFile   = "new_PARIS235_Bayes_SpectrumProperties.root",
+void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235_Bayes_SpectrumProperties.root",
                                 const char* hBayesName   = "final_spectrum_per_fission_per_MeV",
                                 const char* hDirectName  = "final_spectrum_per_fission_per_MeV",
                                 double nFissionsDirect   = 1.926593664e+09,
                                 const char* refFile      = "252Cf_PFG_ref.txt",
                                 bool refEnergyInMeV      = true,
-                                const char* outPrefix    = "Cf252_Compare_new_PARIS235")
+                                const char* outPrefix    = "318plus_Cf252_Compare_new_PARIS235")
 {
   // ------------------ 1) Ouvrir le fichier ROOT d’unfolding ------------------
   TFile* fUnfold = TFile::Open(unfoldFile, "READ");

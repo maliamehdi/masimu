@@ -65,7 +65,7 @@ do_one() {
   local E="$1"; local PARIS_ID="$2"; local EVENTS="$3"; local APP="$4"; local LOGDIR="$5";
   local TAG="${PARIS_ID}_E${E}keV"
   local MAC="tmp_${TAG}.mac"
-  local OUTDIR="../../myanalyse/${PARIS_ID}"
+  local OUTDIR="../../myanalyse/${PARIS_ID}_testcut"
   mkdir -p "$OUTDIR"
 
   # ---- NEW: derive per-run seeds (unique across parallel processes) ----
@@ -101,7 +101,7 @@ do_one() {
 /gps/pos/type Plane
 /gps/pos/shape Circle
 /gps/pos/centre 0 0 0 mm     # centre du disque
-/gps/pos/radius 12.5 mm          # rayon du disque (à adapter)
+/gps/pos/radius 10 mm          # rayon du disque (à adapter)
 /gps/pos/rot1 1 0 0           # axe u du plan
 /gps/pos/rot2 0 1 0           # axe v du plan
 # -> Ici le disque est dans le plan XY (normale +Z)

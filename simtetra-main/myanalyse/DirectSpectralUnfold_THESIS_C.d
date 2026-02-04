@@ -1,0 +1,52 @@
+
+# DO NOT DELETE
+
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TH1.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TAxis.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TNamed.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TObject.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/Rtypes.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/RtypesCore.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/ROOT/RConfig.hxx
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/RVersion.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/ROOT/RVersion.hxx
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/RConfigure.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/DllImport.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/strtok.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/strlcpy.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/snprintf.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TGenericClassInfo.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TSchemaHelper.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TIsAProxy.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TVirtualIsAProxy.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TStorage.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TVersionCheck.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/RVersion.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TString.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TMathBase.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/ROOT/TypeTraits.hxx
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TAttAxis.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayD.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArray.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TAttLine.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TAttFill.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TAttMarker.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayC.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayS.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayI.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayL64.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TArrayF.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/Foption.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/ROOT/EExecutionPolicy.hxx
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TVectorFfwd.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TVectorDfwd.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TFitResultPtr.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TH1D.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TH2D.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TH2.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TMatrixFBasefwd.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TMatrixDBasefwd.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TMath.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/TError.h
+./DirectSpectralUnfold_THESIS_C.so: /usr/local/include/root/RVersion.h /usr/local/include/root/ROOT/RConfig.hxx /usr/local/include/root/TClass.h /usr/local/include/root/TDictAttributeMap.h /usr/local/include/root/TInterpreter.h /usr/local/include/root/TROOT.h /usr/local/include/root/TBuffer.h /usr/local/include/root/TMemberInspector.h /usr/local/include/root/TError.h /usr/local/include/root/RtypesImp.h /usr/local/include/root/TIsAProxy.h /usr/local/include/root/TFileMergeInfo.h /usr/local/include/root/TCollectionProxyInfo.h /usr/local/bin/rootcling
+DirectSpectralUnfold_THESIS_C__ROOTBUILDVERSION= 6.34.04
