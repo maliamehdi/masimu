@@ -1,0 +1,14 @@
+# cf252_neutrons_primarygenerator_1M.mac
+/run/numberOfThreads 6
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+# initialise la physique + géometrie
+/run/initialize
+/mygen/useRDM false
+/mygen/nuFixed 10
+# lance N evènements (fissions)
+# (chaque évènement produira multiplicite~Poisson(3.76) neutrons)
+/run/beamOn 10000000

@@ -7,8 +7,6 @@
 #include "G4SystemOfUnits.hh"
 #include "G4Types.hh"
 #include "G4String.hh"
-
-#include <algorithm>
 #include <ctime>
 #include <cstdlib>
 #include <sys/stat.h>
@@ -22,6 +20,7 @@ MyRunAction::MyRunAction(const G4String& macroFileName)
 
     man->SetVerboseLevel(0); // reduce analysis chatter for speed
     #ifdef G4MULTITHREADED
+    // Keep a single output file in MT (no per-thread ROOT files).
     man->SetNtupleMerging(true);
     #endif
 

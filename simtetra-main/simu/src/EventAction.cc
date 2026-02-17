@@ -190,17 +190,22 @@ void MyEventAction::EndOfEventAction(const G4Event* evt) {
   }
 
   // --- Compte des neutrons primaires émis sur cet évènement
-int nEmitted = 0;
-for (G4int iv = 0; iv < evt->GetNumberOfPrimaryVertex(); ++iv) {
-  auto* vtx = evt->GetPrimaryVertex(iv);
-  if (!vtx) continue;
-  for (G4int ip = 0; ip < vtx->GetNumberOfParticle(); ++ip) {
-    auto* pp  = vtx->GetPrimary(ip);
-    if (!pp) continue;
-    auto* def = pp->GetParticleDefinition();
-    if (def && def->GetParticleName() == "neutron") ++nEmitted;
-  }
-}
+  //version à remettre si je génère des neutrons directement
+  // int nEmitted = 0;
+  // for (G4int iv = 0; iv < evt->GetNumberOfPrimaryVertex(); ++iv) {
+  //   auto* vtx = evt->GetPrimaryVertex(iv);
+  //   if (!vtx) continue;
+  //   for (G4int ip = 0; ip < vtx->GetNumberOfParticle(); ++ip) {
+  //     auto* pp  = vtx->GetPrimary(ip);
+  //     if (!pp) continue;
+  //     auto* def = pp->GetParticleDefinition();
+  //     if (def && def->GetParticleName() == "neutron") ++nEmitted;
+  //   }
+  // }
+
+  //version avec RDM
+  // --- Compte des neutrons émis (robuste: marche en custom generator ET en RDM)
+  const int nEmitted = static_cast<int>(fNeutronInitE_MeV.size());
 
   man->FillNtupleIColumn(0, 0, evt->GetEventID());
   man->FillNtupleIColumn(0, 1, nEmitted); // nombre de neutrons émis par la source

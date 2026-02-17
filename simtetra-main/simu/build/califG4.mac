@@ -1,5 +1,6 @@
-/run/numberOfThreads 6
+/run/numberOfThreads 1
 /run/initialize
+
 
 # Active le mode RDM
 

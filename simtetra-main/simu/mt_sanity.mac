@@ -1,0 +1,9 @@
+# Quick MT sanity check
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/run/numberOfThreads 2
+/run/initialize
+/run/beamOn 1

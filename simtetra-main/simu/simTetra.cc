@@ -56,7 +56,7 @@ int main(int argc, char** argv)
   runManager->SetUserInitialization(physList);
   // Use the provided macro filename for output naming (fallback), defaults to neutron.mac
   G4String macroName = "neutron.mac";
-  if (argc >= 1) { macroName = argv[1]; }
+  if (argc >= 2) { macroName = argv[1]; }
   runManager->SetUserInitialization(new MyActionInitialization(macroName));
 
   // Réglages HP (ok ici, avant /run/initialize)

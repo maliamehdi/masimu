@@ -70,4 +70,5 @@ private:
   G4GenericMessenger* fMessenger{nullptr};
   G4int fZ{98};                          // Cf
   G4int fA{252};                         // 252
+  G4int fNuFixed = -1; // -1 => disabled
 };

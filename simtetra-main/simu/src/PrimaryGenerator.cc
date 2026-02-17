@@ -30,6 +30,9 @@ PrimaryGeneratorAction::PrimaryGeneratorAction() {
 
   fMessenger->DeclareProperty("Z", fZ, "Atomic number (default 98 for Cf).");
   fMessenger->DeclareProperty("A", fA, "Mass number (default 252).");
+  // pas en rdm
+  fMessenger->DeclareProperty("nuFixed", fNuFixed,
+  "If >0, force a fixed prompt-neutron multiplicity per event (custom generator only).");
 }
 
 PrimaryGeneratorAction::~PrimaryGeneratorAction() {
@@ -61,9 +64,12 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event) {
     fGun->SetParticleDefinition(neutron);
     return;
   }
-  // 1) multiplicity
-  const G4int nu = SampleNu();
+  // 1) multiplicity (option to force high-multiplicity tails)
+  const G4int nu = (fNuFixed > 0) ? fNuFixed : SampleNu();
   if (nu <= 0) return;
+  // // 1) multiplicity
+  // const G4int nu = SampleNu();
+  // if (nu <= 0) return;
 
   // 2) correlated TKE
   const G4double TKE = SampleTKE_given_nu(nu);

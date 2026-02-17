@@ -11,6 +11,8 @@
 #include "G4Triton.hh"
 #include "G4Proton.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4VProcess.hh"
+#include "G4ios.hh"
 
 #include <algorithm>
 
@@ -73,11 +75,20 @@ void MySteppingAction::UserSteppingAction(const G4Step* step)
   {
     const auto* trk = step->GetTrack();
     if (IsNeutron(trk)) {
-      // Enregistrer l'énergie initiale UNIQUEMENT pour les primaires (émis par la source)
-      if (trk->GetCurrentStepNumber() == 1 && trk->GetParentID() == 0 && fEventAction) {
-        const G4int tid0 = trk->GetTrackID();
-        const double Eemit_MeV = trk->GetVertexKineticEnergy()/MeV;
-        fEventAction->RegisterNeutronInitEnergy(tid0, Eemit_MeV);
+      // Enregistrer l'énergie initiale des neutrons « à la création ».
+      // En mode source directe: parentID==0.
+      // En mode RDM: les neutrons ont souvent parentID!=0, mais un creator process "RadioactiveDecay".
+      if (trk->GetCurrentStepNumber() == 1 && fEventAction) {
+        const auto* cp = trk->GetCreatorProcess();
+        const bool fromRDM = (cp && cp->GetProcessName() == "RadioactiveDecay");
+
+        // Garde les primaires ET les neutrons créés par RDM
+        if (trk->GetParentID() == 0 || fromRDM) {
+          const G4int tid0 = trk->GetTrackID();
+          const double Eemit_MeV = trk->GetVertexKineticEnergy() / MeV;
+          fEventAction->RegisterNeutronInitEnergy(tid0, Eemit_MeV);
+
+        }
       }
 
       const G4int tid = trk->GetTrackID();
@@ -105,14 +116,16 @@ void MySteppingAction::UserSteppingAction(const G4Step* step)
           const double t_ns = step->GetPostStepPoint()->GetGlobalTime()/ns;
           fDetectTime_ns[parentNeutronID] = t_ns;
           if (fEventAction && t_ns <= Gate_ns) {
-            // Diagnostic print for early events
             const auto* evt = G4RunManager::GetRunManager()->GetCurrentEvent();
             const G4int eid = evt ? evt->GetEventID() : -1;
-            // if (eid >= 0 && eid < kPrintFirstEvents) {
-            //   const int copyNo = step->GetPreStepPoint()->GetTouchableHandle()->GetCopyNumber();
-            //   G4cout << "[DET] evt=" << eid << " parentID=" << parentNeutronID
-            //          << " copyNo=" << copyNo << " t_ns=" << t_ns << G4endl;
-            // }
+            if (eid >= 0 && eid < kPrintFirstEvents) {
+              const int copyNo = step->GetPreStepPoint()->GetTouchableHandle()->GetCopyNumber();
+              // G4cout << "[NEU-DET] evt=" << eid
+              //        << " parentID=" << parentNeutronID
+              //        << " copyNo=" << copyNo
+              //        << " t_ns=" << t_ns
+              //        << G4endl;
+            }
             fEventAction->RegisterNeutronDetection(parentNeutronID, t_ns);
             fEventAction->IncrementDetectedNeutrons();
           }
