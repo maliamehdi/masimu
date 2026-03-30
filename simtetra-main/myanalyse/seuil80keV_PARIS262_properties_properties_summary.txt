@@ -1,0 +1,8 @@
+# OutFileBase: seuil80keV_PARIS262_properties.root
+# Parent file: Normalized_seuil80kev_UnfoldCompare_PARIS262.root
+# One line per method. Values read back from the produced *properties*.root files.
+# Columns:	Method	Hist	Refold	bMin	bMax	UseEmin	Emin_keV	Ngamma	SigNgamma	Ebar_keV	SigEbar	Etot_MeV	SigEtot	Mean(Refold/Meas)	Mean(Meas/Refold)	OutROOT
+Bayes         	hUnfold_Bayes_perFission            	hRefold_Bayes               	11      	192     	1       	100         	14.5607       	4.35126       	837.015       	406.32        	12.1875       	6.94746       	0           	0           	seuil80keV_PARIS262_properties_Bayes.root
+Gold          	hUnfold_Gold_perFission             	hRefold_Gold                	11      	192     	1       	100         	14.3931       	4.32913       	845.747       	412.023       	12.1729       	6.9695        	0           	0           	seuil80keV_PARIS262_properties_Gold.root
+Direct        	hUnfold_Direct_perFission           	hRefold_Direct              	11      	192     	1       	100         	15.1669       	4.47901       	860.417       	407.785       	13.0498       	7.28723       	0           	0           	seuil80keV_PARIS262_properties_Direct.root
+Direct_THESIS 	hUnfold_Direct_THESIS_perFission    	hRefold_Direct_THESIS       	11      	192     	1       	100         	27.1336       	13.2428       	525.793       	315.94        	14.2667       	11.0441       	0           	0           	seuil80keV_PARIS262_properties_Direct_THESIS.root

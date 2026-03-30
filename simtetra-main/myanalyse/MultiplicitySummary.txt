@@ -1,0 +1,22 @@
+# Summary des histogrammes de multiplicité (sommes sur tous les runs)
+
+sum_RingMultiplicity :
+  Total fissions (somme du contenu des bins) = 1.92659e+09
+  TOTAL_GOOD_FISSIONS (depuis txt) = 1926594397
+
+sum_BackgroundMultiplicity : integral(0..nbins+1) = 1.92369e+09
+sum_GammaTaggedMultiplicity : integral(0..nbins+1) = 5.18634e+08
+sum_BackgroundGammaTaggedMultiplicity : integral(0..nbins+1) = 5.18634e+08
+sum_runbyrun_BackgroundSubtractedRingMultiplicity : integral(0..nbins+1) = 2.90087e+06
+
+# Histos de soustraction globales (integrales) :
+sum_RingMinusBackgroundMultiplicity : integral(0..nbins+1) = 1.87421e+09
+sum_RingMinusBackgroundGammaTaggedMultiplicity : integral(0..nbins+1) = 1.91252e+09
+sum_GammaTaggedMinusBackgroundGammaTaggedMultiplicity : integral(0..nbins+1) = 5.04559e+08
+
+# Moyennes excluant les bins de contenu nul,
+# normalisées au nombre total de fissions (sum_RingMultiplicity):
+  Mean_nonzero_overFissions(sum_RingMultiplicity) = 0.990194
+  Mean_nonzero_overFissions(sum_RingMinusBackgroundMultiplicity) = 0.963002
+  Mean_nonzero_overFissions(sum_RingMinusBackgroundGammaTaggedMultiplicity) = 0.982888
+  Mean_nonzero_overFissions(sum_GammaTaggedMinusBackgroundGammaTaggedMultiplicity) = 0.261892

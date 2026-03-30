@@ -7,6 +7,8 @@
 //   root -l
 //   .x LoadRunUnfolding.C
 //   RunUnfolding();
+//   // or, for response-matrix systematics (3 responses -> SysResp + Total cov):
+//   // RunUnfolding_RespSys3(...);
 //
 // Notes:
 // - Uses ACLiC ("+") compilation.

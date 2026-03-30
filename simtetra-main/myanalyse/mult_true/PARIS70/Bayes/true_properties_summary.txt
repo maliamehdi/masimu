@@ -1,0 +1,13 @@
+# Parent inputs: mult_perMev_perFission prefix=multPlus_RespSys3 PARIS70 method=Bayes
+# Columns:	Nu	Hist	bMin	bMax	UseEmin	Emin_keV	Ngamma_true	SigNgamma_true	Ebar_keV	SigEbar	OutROOT
+0	final_trueSpectrum_nu0	11	199	1	100	0.02412782	1.22197	4170.5918	174875.31	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+1	final_trueSpectrum_nu1	11	199	1	100	14.010697	0.68291717	826.09651	37.638586	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+2	final_trueSpectrum_nu2	11	199	1	100	9.998177	0.24408725	804.11462	18.936488	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+3	final_trueSpectrum_nu3	11	199	1	100	2.6393444	0.071428558	788.21	21.082216	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+4	final_trueSpectrum_nu4	11	199	1	100	0.43724589	0.018683419	796.52854	32.848408	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+5	final_trueSpectrum_nu5	11	199	1	100	0.055438536	0.0044234417	810.4	58.472767	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+6	final_trueSpectrum_nu6	11	199	1	100	0.007143204	0.00092098262	807.33962	83.92949	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+7	final_trueSpectrum_nu7	11	199	1	100	0.00059856028	0.00015352306	742.92064	139.67524	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+8	final_trueSpectrum_nu8	11	199	1	100	6.3112467e-05	2.1004845e-05	533.44845	157.10468	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+9	final_trueSpectrum_nu9	11	199	1	100	3.1535664e-06	2.4902241e-06	188.32082	85.064438	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root
+10	final_trueSpectrum_nu10	11	199	1	100	0	0	0	0	mult_true/PARIS70/Bayes/multPlus_RespSys3_true_PARIS70_Bayes.root

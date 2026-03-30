@@ -1,0 +1,8 @@
+# OutFileBase: norm
+# Parent file: Normalized_A_UnfoldCompare_PARIS262.root
+# One line per method. Values read back from the produced *properties*.root files.
+# Columns:	Method	Hist	Refold	bMin	bMax	UseEmin	Emin_keV	UseEmax	Emax_keV	Ngamma	SigNgamma	Ebar_keV	SigEbar	Etot_MeV	SigEtot	Mean(Refold/Meas)	Mean(Meas/Refold)	OutROOT
+Bayes         	hUnfold_Bayes_perFission            	hRefold_Bayes               	11      	154     	1       	100         	1       	10000       	14.5336       	4.34545       	837.681       	406.817       	12.1745       	6.94321       	0           	0           	norm_Bayes.root
+Gold          	hUnfold_Gold_perFission             	hRefold_Gold                	11      	154     	1       	100         	1       	10000       	14.3673       	4.32347       	846.292       	412.372       	12.1589       	6.96344       	0           	0           	norm_Gold.root
+Direct        	hUnfold_Direct_perFission           	hRefold_Direct              	11      	154     	1       	100         	1       	10000       	15.134        	4.47177       	861.111       	408.269       	13.0321       	7.28044       	0           	0           	norm_Direct.root
+Direct_THESIS 	hUnfold_Direct_THESIS_perFission    	hRefold_Direct_THESIS       	11      	154     	1       	100         	1       	10000       	26.9207       	13.0708       	528.613       	316.612       	14.2306       	10.9721       	0           	0           	norm_Direct_THESIS.root

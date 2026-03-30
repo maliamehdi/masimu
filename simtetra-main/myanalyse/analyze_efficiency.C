@@ -15,6 +15,7 @@
 #include <TMultiGraph.h>
 #include <TSystem.h>
 #include <TSystemDirectory.h>
+#include <TObjArray.h>
 #include <TObjString.h>
 #include <TList.h>
 #include <TSystemFile.h>
@@ -27,6 +28,8 @@
 #include <sstream>
 #include <string>
 
+using namespace std;
+
 // Helper function to extract energy from filename
 Double_t ExtractEnergyFromFilename(const TString& filename) {
     // Pattern: eff_E{energy}keV.root or output_eff_E{energy}keV.root
@@ -37,8 +40,10 @@ Double_t ExtractEnergyFromFilename(const TString& filename) {
         fname = fname(lastSlash+1, fname.Length()-lastSlash-1);
     }
     
-    // Find position of "E" followed by digits and "keV"
-    Int_t posE = fname.Index("E");
+    // Find position of "_E" (preferred) or fallback to first "E"
+    Int_t posE = fname.Index("_E");
+    if (posE >= 0) posE += 1; // point to 'E'
+    else posE = fname.Index("E");
     if (posE < 0) return 0;
     
     Int_t posK = fname.Index("keV", posE);
@@ -46,6 +51,7 @@ Double_t ExtractEnergyFromFilename(const TString& filename) {
     
     // Extract energy string
     TString energyStr = fname(posE+1, posK-posE-1);
+    energyStr.ReplaceAll("p", ".");
     return energyStr.Atof();
 }
 
@@ -84,7 +90,8 @@ void analyze_efficiency(const char* inputFile = "",
             TIter next(files);
             while ((file = (TSystemFile*)next())) {
                 TString fname = file->GetName();
-                if ((fname.BeginsWith("eff_E") || fname.BeginsWith("output_eff_E") || fname.BeginsWith("output_PARIS235_E"))&& fname.EndsWith(".root")) {
+                if (file->IsDirectory()) continue;
+                if ((fname.BeginsWith("eff_E") || fname.BeginsWith("output_eff_E") || fname.BeginsWith("output_PARIS235_E") || fname.BeginsWith("resp_PARIS") || fname.BeginsWith("output_resp_PARIS"))&& fname.EndsWith(".root")) {
                     TString fullPath = scanDir + "/" + fname;
                     fileList.push_back(fullPath);
                 }
@@ -211,11 +218,21 @@ void analyze_efficiency(const char* inputFile = "",
             totalEventsPerEnergy[E_source] += nEventsFromSource;
         }
         
-        // Get paris tree
-        //TTree* parisTree = (TTree*)f->Get("paris");
-        TTree* parisTree = (TTree*)f->Get("ParisEdep");
+        // Get paris tree (handle different possible names)
+        TTree* parisTree = nullptr;
+        const std::vector<TString> treeCandidates = {"paris", "ParisEdep", "PARIS", "Paris"};
+        TString chosenTree = "";
+        for (const auto& tname : treeCandidates) {
+            auto* obj = f->Get(tname.Data());
+            if (obj && obj->InheritsFrom(TTree::Class())) {
+                parisTree = (TTree*)obj;
+                chosenTree = tname;
+                break;
+            }
+        }
         if (!parisTree) {
-            cerr << "Warning: No 'paris' tree in " << filename << endl;
+            cerr << "Warning: No PARIS TTree found in " << filename
+                 << " (tried: paris, ParisEdep, PARIS, Paris)" << endl;
             f->Close();
             continue;
         }
@@ -280,7 +297,7 @@ void analyze_efficiency(const char* inputFile = "",
             } else {
                 // sum available components
                 if (haveCe) totalEdepSmeared += EdepCeBr_keV;
-                if (haveNa) totalEdepSmeared += EdepNaI_keV;
+                //if (haveNa) totalEdepSmeared += EdepNaI_keV;
             }
 
             if (totalEdepSmeared > threshold) {

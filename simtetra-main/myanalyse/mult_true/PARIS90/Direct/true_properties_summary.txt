@@ -1,0 +1,13 @@
+# Parent inputs: mult_perMev_perFission prefix=multPlus_RespSys3 PARIS90 method=Direct
+# Columns:	Nu	Hist	bMin	bMax	UseEmin	Emin_keV	Ngamma_true	SigNgamma_true	Ebar_keV	SigEbar	OutROOT
+0	final_trueSpectrum_nu0	11	206	1	100	0.074755154	2.0639947	4225.6198	73132.986	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+1	final_trueSpectrum_nu1	11	206	1	100	13.95578	1.1542957	856.8208	179.27332	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+2	final_trueSpectrum_nu2	11	206	1	100	9.9744708	0.41667984	837.08729	91.349422	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+3	final_trueSpectrum_nu3	11	206	1	100	2.6417295	0.12409078	834.7921	103.38218	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+4	final_trueSpectrum_nu4	11	206	1	100	0.44078397	0.033146724	816.44164	167.45656	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+5	final_trueSpectrum_nu5	11	206	1	100	0.051678923	0.0081929195	909.59112	349.63398	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+6	final_trueSpectrum_nu6	11	206	1	100	0.0078177993	0.001892075	985.11294	539.92494	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+7	final_trueSpectrum_nu7	11	206	1	100	0.00068869577	0.00040174681	919.63802	1382.5092	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+8	final_trueSpectrum_nu8	11	206	1	100	0.00016758069	8.7897401e-05	2373.5643	941.42684	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+9	final_trueSpectrum_nu9	11	206	1	100	1.0243391e-05	7.4374148e-06	375.22626	141.79572	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root
+10	final_trueSpectrum_nu10	11	206	1	100	1.7352595e-06	1.123569e-06	549.81477	119.86451	mult_true/PARIS90/Direct/multPlus_RespSys3_true_PARIS90_Direct.root

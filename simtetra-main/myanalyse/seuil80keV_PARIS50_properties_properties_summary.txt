@@ -1,0 +1,8 @@
+# OutFileBase: seuil80keV_PARIS50_properties.root
+# Parent file: Normalized_seuil80kev_UnfoldCompare_PARIS50.root
+# One line per method. Values read back from the produced *properties*.root files.
+# Columns:	Method	Hist	Refold	bMin	bMax	UseEmin	Emin_keV	Ngamma	SigNgamma	Ebar_keV	SigEbar	Etot_MeV	SigEtot	Mean(Refold/Meas)	Mean(Meas/Refold)	OutROOT
+Bayes	ERROR_open	seuil80keV_PARIS50_properties_Bayes.root
+Gold	ERROR_open	seuil80keV_PARIS50_properties_Gold.root
+Direct	ERROR_open	seuil80keV_PARIS50_properties_Direct.root
+Direct_THESIS	ERROR_open	seuil80keV_PARIS50_properties_Direct_THESIS.root

@@ -1,0 +1,13 @@
+# Parent inputs: mult_perMev_perFission prefix=multPlus_RespSys3 PARIS110 method=Direct_THESIS
+# Columns:	Nu	Hist	bMin	bMax	UseEmin	Emin_keV	Ngamma_true	SigNgamma_true	Ebar_keV	SigEbar	OutROOT
+0	final_trueSpectrum_nu0	11	218	1	100	0.098491943	1.6841599	3738.5695	48507.162	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+1	final_trueSpectrum_nu1	11	218	1	100	15.108272	0.94166008	862.02096	67.513842	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+2	final_trueSpectrum_nu2	11	218	1	100	10.662033	0.33892892	835.21616	34.713912	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+3	final_trueSpectrum_nu3	11	218	1	100	2.8698596	0.10039691	814.25649	38.350048	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+4	final_trueSpectrum_nu4	11	218	1	100	0.45950011	0.026618277	841.84695	62.114185	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+5	final_trueSpectrum_nu5	11	218	1	100	0.062229436	0.0064877401	952.75164	106.31067	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+6	final_trueSpectrum_nu6	11	218	1	100	0.0074191797	0.0014505687	946.69091	172.92681	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+7	final_trueSpectrum_nu7	11	218	1	100	0.00085534996	0.00029237359	1004.9647	219.56447	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+8	final_trueSpectrum_nu8	11	218	1	100	9.7020663e-05	5.0954824e-05	676.5004	185.36035	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+9	final_trueSpectrum_nu9	11	218	1	100	1.3247788e-05	7.9219011e-06	502.35475	156.64837	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root
+10	final_trueSpectrum_nu10	11	218	1	100	1.4534145e-06	8.0032258e-07	247.61815	51.379865	mult_true/PARIS110/Direct_THESIS/multPlus_RespSys3_true_PARIS110_Direct_THESIS.root

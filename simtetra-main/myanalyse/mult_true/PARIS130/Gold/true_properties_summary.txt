@@ -1,0 +1,13 @@
+# Parent inputs: mult_perMev_perFission prefix=multPlus_RespSys3 PARIS130 method=Gold
+# Columns:	Nu	Hist	bMin	bMax	UseEmin	Emin_keV	Ngamma_true	SigNgamma_true	Ebar_keV	SigEbar	OutROOT
+0	final_trueSpectrum_nu0	13	121	1	100	0.23057363	2.5368572	297.03389	11446.324	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+1	final_trueSpectrum_nu1	13	121	1	100	19.067375	1.419192	722.21125	71.447761	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+2	final_trueSpectrum_nu2	13	121	1	100	14.507379	0.51434117	667.48333	34.038392	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+3	final_trueSpectrum_nu3	13	121	1	100	4.0398221	0.15404204	629.17837	36.652915	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+4	final_trueSpectrum_nu4	13	121	1	100	0.66798465	0.041301232	624.0196	59.111481	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+5	final_trueSpectrum_nu5	13	121	1	100	0.085924313	0.010034926	656.79653	111.244	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+6	final_trueSpectrum_nu6	13	121	1	100	0.011092126	0.0022525956	767.76963	187.55196	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+7	final_trueSpectrum_nu7	13	121	1	100	0.00081171704	0.00045654859	1064.0085	512.32962	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+8	final_trueSpectrum_nu8	13	121	1	100	0.00010627029	8.4264629e-05	820.72143	487.76214	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+9	final_trueSpectrum_nu9	13	121	1	100	2.2934581e-05	1.6808855e-05	177.30299	53.849914	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root
+10	final_trueSpectrum_nu10	13	121	1	100	0	0	0	0	mult_true/PARIS130/Gold/multPlus_RespSys3_true_PARIS130_Gold.root

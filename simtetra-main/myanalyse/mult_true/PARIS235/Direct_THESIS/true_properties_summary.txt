@@ -1,0 +1,13 @@
+# Parent inputs: mult_perMev_perFission prefix=multPlus_RespSys3 PARIS235 method=Direct_THESIS
+# Columns:	Nu	Hist	bMin	bMax	UseEmin	Emin_keV	Ngamma_true	SigNgamma_true	Ebar_keV	SigEbar	OutROOT
+0	final_trueSpectrum_nu0	11	156	1	100	0.11179631	127.74452	4782.7841	5357882.5	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+1	final_trueSpectrum_nu1	11	156	1	100	129.02003	70.759168	184.36897	52.380973	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+2	final_trueSpectrum_nu2	11	156	1	100	90.35913	21.89733	179.45674	22.435638	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+3	final_trueSpectrum_nu3	11	156	1	100	25.208944	4.4789224	176.47445	17.196509	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+4	final_trueSpectrum_nu4	11	156	1	100	3.7492912	0.70579824	187.15136	23.532295	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+5	final_trueSpectrum_nu5	11	156	1	100	0.6733329	0.10800059	171.42917	24.560662	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+6	final_trueSpectrum_nu6	11	156	1	100	0.027067215	0.017025982	292.96342	164.02762	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+7	final_trueSpectrum_nu7	11	156	1	100	0.010944423	0.0033466912	156.16482	60.750677	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+8	final_trueSpectrum_nu8	11	156	1	100	0.00013387125	6.9028986e-05	1675.561	514.92716	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+9	final_trueSpectrum_nu9	11	156	1	100	3.325465e-06	4.0210264e-06	333.19308	104.24641	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root
+10	final_trueSpectrum_nu10	11	156	1	100	5.0393263e-07	5.1196217e-07	174.2172	0	mult_true/PARIS235/Direct_THESIS/multPlus_RespSys3_true_PARIS235_Direct_THESIS.root

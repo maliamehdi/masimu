@@ -25,22 +25,46 @@
 #include <TGraphErrors.h>
 #include <TString.h>
 #include <TStyle.h>
+#include <TSystem.h>
 
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <vector>
 #include <string>
+#include <cctype>
 #include <cmath>
 
-void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235_Bayes_SpectrumProperties.root",
+static TString EscapeForCString_(const char* s)
+{
+  TString out = (s ? s : "");
+  out.ReplaceAll("\\", "\\\\");
+  out.ReplaceAll("\"", "\\\"");
+  return out;
+}
+
+static TString MakeSafeRootName(const char* s, const char* fallback)
+{
+  TString out = (s && s[0] != '\0') ? gSystem->BaseName(s) : (fallback ? fallback : "obj");
+  if (out.IsNull()) out = (fallback ? fallback : "obj");
+
+  for (int i = 0; i < out.Length(); ++i) {
+    const unsigned char c = (unsigned char)out[i];
+    if (!(std::isalnum(c) || c == '_')) out[i] = '_';
+  }
+  return out;
+}
+
+void CompareUnfoldWithReference(const char* unfoldFile   = "seuil80keV_PARIS110_properties_Bayes.root",
                                 const char* hBayesName   = "final_spectrum_per_fission_per_MeV",
                                 const char* hDirectName  = "final_spectrum_per_fission_per_MeV",
-                                double nFissionsDirect   = 1.926593664e+09,
+                                double nFissionsDirect   = 1.,
                                 const char* refFile      = "252Cf_PFG_ref.txt",
                                 bool refEnergyInMeV      = true,
-                                const char* outPrefix    = "318plus_Cf252_Compare_new_PARIS235")
+                                const char* outPrefix    = "Cf252_Compare_seuil80_PARIS110")
 {
+  const TString tag = MakeSafeRootName(outPrefix, "CompareUnfold");
+
   // ------------------ 1) Ouvrir le fichier ROOT d’unfolding ------------------
   TFile* fUnfold = TFile::Open(unfoldFile, "READ");
   if (!fUnfold || fUnfold->IsZombie()) {
@@ -62,24 +86,33 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
     return;
   }
 
-  // Histogramme Direct (sera rescalé per fission ici)
-  TH1D* hDirect = dynamic_cast<TH1D*>(fUnfold->Get(hDirectName));
-  if (!hDirect) {
-    std::cerr << "[ERROR] '" << hDirectName << "' not found in " << unfoldFile << std::endl;
-    fUnfold->Close();
-    return;
+  // Histogramme Direct (optionnel) :
+  // - si hDirectName est vide/null, on ne trace que le 1er spectre + référence.
+  // - sinon, on le charge et on peut éventuellement le rescaler /fission.
+  const bool doDirect = (hDirectName && hDirectName[0] != '\0' && std::string(hDirectName) != "NONE");
+  TH1D* hDirect = nullptr;
+  if (doDirect) {
+    hDirect = dynamic_cast<TH1D*>(fUnfold->Get(hDirectName));
+    if (!hDirect) {
+      std::cerr << "[ERROR] '" << hDirectName << "' not found in " << unfoldFile << std::endl;
+      fUnfold->Close();
+      return;
+    }
   }
 
   // Clones détachés du fichier
-  TH1D* hBayesClone = (TH1D*)hBayes->Clone("hUnfold_Bayes_perFission_clone");
+  TH1D* hBayesClone = (TH1D*)hBayes->Clone(TString::Format("hUnfold_Bayes_perFission_clone_%s", tag.Data()));
   hBayesClone->SetDirectory(nullptr);
 
-  TH1D* hDirectPerFission = (TH1D*)hDirect->Clone("hUnfold_Direct_perFission");
-  hDirectPerFission->SetDirectory(nullptr);
-  if (nFissionsDirect > 0.0) {
-    hDirectPerFission->Scale(1.0 / nFissionsDirect);
-  } else {
-    std::cerr << "[WARN] nFissionsDirect <= 0, no scaling applied to Direct spectrum." << std::endl;
+  TH1D* hDirectPerFission = nullptr;
+  if (doDirect) {
+    hDirectPerFission = (TH1D*)hDirect->Clone(TString::Format("hUnfold_Direct_perFission_%s", tag.Data()));
+    hDirectPerFission->SetDirectory(nullptr);
+    if (nFissionsDirect > 0.0) {
+      hDirectPerFission->Scale(1.0 / nFissionsDirect);
+    } else {
+      std::cerr << "[WARN] nFissionsDirect <= 0, no scaling applied to Direct spectrum." << std::endl;
+    }
   }
 
   std::cout << "[INFO] Loaded unfolded spectra from " << unfoldFile << std::endl;
@@ -143,10 +176,12 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
   gRef->SetName("gRef_SEB347");
   gRef->SetTitle("Reference  SEB347 LaCl3 spectrum");
 
-  gRef->SetMarkerStyle(20);
-  gRef->SetMarkerSize(1.1);
-  gRef->SetMarkerColor(kBlack);
-  gRef->SetLineColor(kBlack);
+  // Reference points: use the smallest practical marker size and a '+' marker
+  gRef->SetMarkerStyle(2);   // '+'
+  gRef->SetMarkerSize(0.2);  // very small
+  // Semi-transparent gray (when supported by ROOT)
+  gRef->SetMarkerColorAlpha(kGray+1, 0.35);
+  gRef->SetLineColorAlpha(kGray+1, 0.35);
 
   std::cout << "[INFO] Loaded " << vx.size()
             << " reference points from " << refFile << std::endl;
@@ -155,14 +190,16 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
   hBayesClone->SetLineColor(kBlue+1);
   hBayesClone->SetLineWidth(2);
 
-  hDirectPerFission->SetLineColor(kRed+1);
-  hDirectPerFission->SetLineWidth(2);
-  hDirectPerFission->SetLineStyle(2);
+  if (hDirectPerFission) {
+    hDirectPerFission->SetLineColor(kRed+1);
+    hDirectPerFission->SetLineWidth(2);
+    hDirectPerFission->SetLineStyle(2);
+  }
 
   // On choisit une échelle Y adaptée (option logY pratique)
   gStyle->SetOptStat(0);
 
-  TCanvas* c = new TCanvas("cCompare_Unfold_Ref",
+  TCanvas* c = new TCanvas(TString::Format("cCompare_Unfold_Ref_%s", tag.Data()),
                            "Unfolded vs Reference",
                            1000, 800);
   c->SetGrid();
@@ -175,24 +212,23 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
   // Pour être sûr que le graphe soit visible
   double ymin = hBayesClone->GetMinimum(1e-30); // ignore bins vides
   double ymax = hBayesClone->GetMaximum();
-  if (hDirectPerFission->GetMaximum() > ymax) ymax = hDirectPerFission->GetMaximum();
+  if (hDirectPerFission && hDirectPerFission->GetMaximum() > ymax) ymax = hDirectPerFission->GetMaximum();
   // On peut aussi regarder la valeur min positive
   if (ymin <= 0) ymin = ymax*1e-6;
   hBayesClone->SetMinimum(ymin*0.5);
   hBayesClone->SetMaximum(ymax*5.0);
 
-  // On dessine la méthode directe
-  hDirectPerFission->Draw("HIST SAME");
-
-  // Puis les points expérimentaux
+  // Draw reference first (under spectra), then redraw spectra on top
   gRef->Draw("P SAME");
+  if (hDirectPerFission) hDirectPerFission->Draw("HIST SAME");
+  hBayesClone->Draw("HIST SAME");
 
   // Légende
   TLegend* leg = new TLegend(0.55, 0.68, 0.88, 0.88);
   leg->SetBorderSize(0);
   leg->SetFillStyle(0);
   leg->AddEntry(hBayesClone,       "Bayesian unfolded (per fission)", "l");
-  leg->AddEntry(hDirectPerFission, "Direct unfolded (per fission)",   "l");
+  if (hDirectPerFission) leg->AddEntry(hDirectPerFission, "Direct unfolded (per fission)",   "l");
   leg->AddEntry(gRef,              "Reference data (LaCl_{3}:Ce)",    "pe");
   leg->Draw();
 
@@ -200,6 +236,37 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
   TString base = outPrefix;
   c->SaveAs(base + ".png");
   c->SaveAs(base + ".pdf");
+
+  // Keep a small .C macro next to outputs for reproducibility
+  {
+    const TString reproPath = base + "_repro.C";
+    std::ofstream frepro(reproPath.Data());
+    if (frepro.is_open()) {
+      const TString unfoldFileEsc  = EscapeForCString_(unfoldFile);
+      const TString hBayesNameEsc  = EscapeForCString_(hBayesName);
+      const TString hDirectNameEsc = EscapeForCString_(hDirectName ? hDirectName : "");
+      const TString refFileEsc     = EscapeForCString_(refFile);
+      const TString outPrefixEsc   = EscapeForCString_(outPrefix);
+
+      frepro << "// Auto-generated reproducibility macro\n";
+      frepro << "// Usage in ROOT:\n";
+      frepro << "//   .x " << reproPath.Data() << "\n\n";
+      frepro << "void rerun_compare()\n{\n";
+      frepro << "  gROOT->ProcessLine(\".L CompareUnfoldWithReference.C+\");\n";
+      frepro << "  CompareUnfoldWithReference(\"" << unfoldFileEsc.Data() << "\",\n";
+      frepro << "                            \"" << hBayesNameEsc.Data() << "\",\n";
+      frepro << "                            \"" << hDirectNameEsc.Data() << "\",\n";
+      frepro << "                            " << nFissionsDirect << ",\n";
+      frepro << "                            \"" << refFileEsc.Data() << "\",\n";
+      frepro << "                            " << (refEnergyInMeV ? "true" : "false") << ",\n";
+      frepro << "                            \"" << outPrefixEsc.Data() << "\");\n";
+      frepro << "}\n";
+      frepro.close();
+      std::cout << "[INFO] Repro macro written: " << reproPath << std::endl;
+    } else {
+      std::cerr << "[WARN] Could not write repro macro: " << reproPath << std::endl;
+    }
+  }
 
   std::cout << "[INFO] Comparison plot saved as: "
             << base << ".png/.pdf" << std::endl;
@@ -209,11 +276,139 @@ void CompareUnfoldWithReference(const char* unfoldFile   = "318plus_new_PARIS235
   if (fOut && !fOut->IsZombie()) {
     fOut->cd();
     hBayesClone->Write("hUnfold_Bayes_perFission");
-    hDirectPerFission->Write("hUnfold_Direct_perFission");
+    if (hDirectPerFission) hDirectPerFission->Write("hUnfold_Direct_perFission");
     gRef->Write("gRef_LaCl3");
     fOut->Close();
     std::cout << "[INFO] ROOT file written: " << base << ".root" << std::endl;
   }
 
   fUnfold->Close();
+
+  if (hDirectPerFission) delete hDirectPerFission;
+}
+
+// ----------------------------------------------------------------------
+// Scan helper: loop over all standard PARIS detectors and call
+// CompareUnfoldWithReference() for each existing file.
+//
+// Typical usage:
+//   .L CompareUnfoldWithReference.C+
+//   CompareUnfoldWithReference_ScanPARIS(".",
+//                                       "plus_seuil80keV_RespSys3_UnfoldCompare_PARIS%d.root",
+//                                       "hUnfold_Bayes_perFission",
+//                                       "hUnfold_Direct",
+//                                       1.0,
+//                                       "252Cf_PFG_ref.txt",
+//                                       true,
+//                                       "compare_unfold",
+//                                       "Cf252_Compare_plus_seuil80_RespSys3");
+// ----------------------------------------------------------------------
+void CompareUnfoldWithReference_ScanPARIS(const char* inputDir      = ".",
+                                         const char* unfoldFileFmt = "plus_RespSys3_PARIS%d_SpectrumProperties_Bayes.root",
+                                         const char* hBayesName    = "final_spectrum_per_fission_per_MeV",
+                                         const char* hDirectName   = "",
+                                         double nFissionsDirect    = 1.0,
+                                         const char* refFile       = "252Cf_PFG_ref.txt",
+                                         bool refEnergyInMeV       = true,
+                                         const char* outDir        = "compare_unfold",
+                                         const char* outPrefixBase = "Cf252_Compare")
+{
+  const int parisAngles[] = {50, 70, 90, 110, 130, 235, 262, 278, 305};
+  const int nParis = (int)(sizeof(parisAngles) / sizeof(parisAngles[0]));
+
+  const TString in = (inputDir && inputDir[0] != '\0') ? inputDir : ".";
+  const TString od = (outDir && outDir[0] != '\0') ? outDir : "compare_unfold";
+  gSystem->mkdir(od.Data(), true);
+
+  for (int i = 0; i < nParis; ++i) {
+    const int paris = parisAngles[i];
+
+    TString fpath = TString::Format(unfoldFileFmt, paris);
+    if (!fpath.BeginsWith("/") && !in.EqualTo(".")) {
+      fpath = in + "/" + fpath;
+    }
+
+    if (gSystem->AccessPathName(fpath.Data())) {
+      std::cerr << "[INFO] Missing file -> skip: " << fpath << std::endl;
+      continue;
+    }
+
+    TString outPref = TString::Format("%s/%s_PARIS%d", od.Data(), outPrefixBase ? outPrefixBase : "Compare", paris);
+
+    std::cout << "[INFO] PARIS" << paris << " -> " << fpath << std::endl;
+    CompareUnfoldWithReference(fpath.Data(),
+                              hBayesName,
+                              hDirectName,
+                              nFissionsDirect,
+                              refFile,
+                              refEnergyInMeV,
+                              outPref.Data());
+  }
+
+  std::cout << "[OK] Done. Outputs written to: " << od << std::endl;
+}
+
+// ----------------------------------------------------------------------
+// Scan helper (PARIS x Methods) for SpectrumProperties outputs.
+//
+// Typical usage:
+//   .L CompareUnfoldWithReference.C+
+//   CompareUnfoldWithReference_ScanPARIS_AllMethods(".");
+//
+// Expects files like:
+//   plus_RespSys3_PARIS70_SpectrumProperties_Bayes.root
+//   plus_RespSys3_PARIS70_SpectrumProperties_Gold.root
+//   ...
+// ----------------------------------------------------------------------
+void CompareUnfoldWithReference_ScanPARIS_AllMethods(const char* inputDir      = "perMeVperFission_cathodefilter/cathodefilter_20260311_114635",
+                                                    const char* unfoldFileFmt = "cathodefilter_PARIS%d_SpectrumProperties_%s.root", //plus
+                                                    const char* histName      = "final_spectrum_per_fission_per_MeV",
+                                                    const char* refFile       = "252Cf_PFG_ref.txt",
+                                                    bool refEnergyInMeV       = true,
+                                                    const char* outDir        = "compare_cathodefilter",
+                                                    const char* outPrefixBase = "Cf252_Compare_cathodefilter")
+{
+  const int parisAngles[] = {50, 70, 90, 110, 130, 235, 262, 278, 305};
+  const int nParis = (int)(sizeof(parisAngles) / sizeof(parisAngles[0]));
+
+  const char* methods[] = {"Bayes", "Gold", "Direct", "Direct_THESIS"};
+  const int nMethods = (int)(sizeof(methods) / sizeof(methods[0]));
+
+  const TString in = (inputDir && inputDir[0] != '\0') ? inputDir : ".";
+  const TString od = (outDir && outDir[0] != '\0') ? outDir : "compare_unfold";
+  gSystem->mkdir(od.Data(), true);
+
+  for (int im = 0; im < nMethods; ++im) {
+    const char* method = methods[im];
+    for (int i = 0; i < nParis; ++i) {
+      const int paris = parisAngles[i];
+
+      TString fpath = TString::Format(unfoldFileFmt, paris, method);
+      if (!fpath.BeginsWith("/") && !in.EqualTo(".")) {
+        fpath = in + "/" + fpath;
+      }
+
+      if (gSystem->AccessPathName(fpath.Data())) {
+        std::cerr << "[INFO] Missing file -> skip: " << fpath << std::endl;
+        continue;
+      }
+
+      TString outPref = TString::Format("%s/%s_PARIS%d_%s",
+                                        od.Data(),
+                                        outPrefixBase ? outPrefixBase : "Cf252_Compare",
+                                        paris,
+                                        method);
+
+      std::cout << "[INFO] " << method << " PARIS" << paris << " -> " << fpath << std::endl;
+      CompareUnfoldWithReference(fpath.Data(),
+                                histName,
+                                "",          // no 2nd spectrum
+                                1.0,         // irrelevant (no scaling)
+                                refFile,
+                                refEnergyInMeV,
+                                outPref.Data());
+    }
+  }
+
+  std::cout << "[OK] Done. Outputs written to: " << od << std::endl;
 }

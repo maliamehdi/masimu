@@ -1,0 +1,8 @@
+# OutFileBase: seuil80keV_PARIS70_SpectrumProperties.root
+# Parent file: ./Normalized_seuil80kev_UnfoldCompare_PARIS70.root
+# One line per method. Values read back from the produced *properties*.root files.
+# Columns:	Method	Hist	Refold	bMin	bMax	UseEmin	Emin_keV	UseEmax	Emax_keV	Ngamma	SigNgamma	Ebar_keV	SigEbar	Etot_MeV	SigEtot	Mean(Refold/Meas)	Mean(Meas/Refold)	OutROOT
+Bayes         	hUnfold_Bayes_perFission            	hRefold_Bayes               	11      	199     	1       	100         	0       	10000       	7.04662       	2.86015       	807.679       	543.734       	5.69141       	4.47401       	0           	0           	seuil80keV_PARIS70_SpectrumProperties_Bayes.root
+Gold          	hUnfold_Gold_perFission             	hRefold_Gold                	11      	199     	1       	100         	0       	10000       	7.1119        	2.88075       	801.398       	538.801       	5.69947       	4.47362       	0           	0           	seuil80keV_PARIS70_SpectrumProperties_Gold.root
+Direct        	hUnfold_Direct_perFission           	hRefold_Direct              	11      	199     	1       	100         	0       	10000       	7.48719       	2.96735       	817.176       	532.807       	6.11835       	4.66838       	0           	0           	seuil80keV_PARIS70_SpectrumProperties_Direct.root
+Direct_THESIS 	hUnfold_Direct_THESIS_perFission    	hRefold_Direct_THESIS       	11      	199     	1       	100         	0       	10000       	7.48719       	2.96735       	817.176       	532.807       	6.11835       	4.66838       	0           	0           	seuil80keV_PARIS70_SpectrumProperties_Direct_THESIS.root
